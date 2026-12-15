@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Каталог вещей{% endblock %}
+{% block content %}
+<section class="container catalog-heading" data-enter>
+  <h1>Каталог вещей</h1>
+  <a class="button btn" href="{% url 'item_create' %}">Разместить вещь</a>
+</section>
+<section class="container catalog-map-section">
+  {% include 'includes/public_map.html' %}
+</section>
+<section class="container catalog-layout section-bottom">
+  <aside class="filter-panel">
+    <form method="get">
+      <h2>Фильтры</h2>
+      <div class="field">
+        <label for="placement">Где находится</label>
+        <select id="placement" name="placement">
+          <option value="">Все объявления</option>
+          <option value="street" {% if filters.placement == 'street' %}selected{% endif %}>На улице</option>
+          <option value="home" {% if filters.placement == 'home' %}selected{% endif %}>У владельца</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="catalog-q">Что вы ищете?</label>
+        <input id="catalog-q" name="q" value="{{ filters.q }}" placeholder="Например, зимняя куртка">
+      </div>
+      <div class="field">
+        <label for="category">Категория</label>
+        <select id="category" name="category">
+          <option value="">Все категории</option>
+          {% for c in categories %}
+          <option value="{{ c.slug }}" {% if filters.category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="district">Район</label>
+        <select id="district" name="district">
+          <option value="">Весь Норильск</option>
+          {% for value,label in districts %}
+          <option value="{{ value }}" {% if filters.district == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="condition">Состояние</label>
+        <select id="condition" name="condition">
+          <option value="">Любое</option>
+          {% for value,label in conditions %}
+          <option value="{{ value }}" {% if filters.condition == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Сортировка</label>
+        <select name="sort" id="sort">
+          <option value="new" {% if filters.sort == 'new' %}selected{% endif %}>Сначала новые</option>
+          <option value="old" {% if filters.sort == 'old' %}selected{% endif %}>Сначала старые</option>
+          <option value="title" {% if filters.sort == 'title' %}selected{% endif %}>По алфавиту</option>
+        </select>
+      </div>
+      <button class="button btn full-width" type="submit">Показать вещи</button>
+      <a class="filter-reset" href="{% url 'catalog' %}">Сбросить фильтры</a>
+    </form>
+  </aside>
+  <div>
+    <div class="results-bar">
+      <p>Объявлений <strong>{{ page_obj.paginator.count }}</strong></p>
+    </div>
+    <div class="item-grid catalog-grid">
+      {% for item in page_obj %}
+      {% include 'includes/item_card.html' %}{% empty %}
+      <div class="empty-state wide">
+        <h2>Пока ничего не нашлось</h2>
+        <p>Попробуйте другую категорию или измените фильтры.</p>
+        <a href="{% url 'catalog' %}" class="button btn">Сбросить фильтры</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}

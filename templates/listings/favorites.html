@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Избранное{% endblock %}
+{% block content %}
+<div class="container app-layout section">
+  {% include 'includes/sidebar.html' %}
+  <div class="app-content">
+    <div class="section-heading">
+      <div>
+        <h1>Избранное</h1>
+      </div>
+    </div>
+    <div class="item-grid catalog-grid">
+      {% for item in page_obj %}
+      {% include 'includes/item_card.html' %}{% empty %}
+      <div class="empty-state wide">
+        <h2>Пока здесь пусто</h2>
+        <p>Сохраняйте нужные вещи из каталога.</p>
+        <a href="{% url 'catalog' %}" class="button btn">Открыть каталог</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% include 'includes/pagination.html' %}
+  </div>
+</div>
+{% endblock %}

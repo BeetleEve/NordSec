@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.utils import timezone
 from .models import User
 
@@ -10,6 +10,13 @@ def clean_phone(value):
     if len(digits) < 10 or len(digits) > 15:
         raise forms.ValidationError('Введите телефон: от 10 до 15 цифр, например +7 900 123-45-67.')
     return value
+
+
+class LoginForm(AuthenticationForm):
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        'invalid_login': 'Неверный логин или пароль.',
+    }
 
 
 class RegisterForm(UserCreationForm):

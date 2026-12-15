@@ -4,8 +4,8 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('account/', include('apps.accounts.urls')),
-    path('', include('apps.aid.urls')),
+    path('', include('apps.listings.urls')),
 ]
-handler403 = 'apps.aid.views.error403'
-handler404 = 'apps.aid.views.error404'
-handler500 = 'apps.aid.views.error500'
+handler403 = 'apps.listings.views.error403'
+handler404 = 'apps.listings.views.error404'
+handler500 = 'apps.listings.views.error500'

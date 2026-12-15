@@ -1,1 +1,35 @@
-<aside class="sidebar"><div class="sidebar-user"><div class="avatar">{{ user.first_name|first|default:user.username|first }}</div><strong>{{ user.display_name }}</strong></div><nav aria-label="Личный кабинет"><a href="{% url 'dashboard' %}">{% include 'includes/icon.html' with name='overview' %}Обзор</a><a href="{% url 'my_items' %}">{% include 'includes/icon.html' with name='box' %}Мои объявления</a><a href="{% url 'favorites' %}">{% include 'includes/icon.html' with name='heart' %}Избранное</a><a href="{% url 'notifications' %}">{% include 'includes/icon.html' with name='bell' %}Уведомления{% if unread_count %}<span class="count">{{ unread_count }}</span>{% endif %}</a><a href="{% url 'profile' %}">{% include 'includes/icon.html' with name='user' %}Профиль</a>{% if user.is_moderator %}<a href="{% url 'workspace' %}?kind=items&status=review">{% include 'includes/icon.html' with name='folder' %}Модерация</a><a href="{% url 'audit_log' %}">{% include 'includes/icon.html' with name='history' %}История действий</a>{% endif %}</nav><form action="{% url 'logout' %}" method="post" class="logout-form">{% csrf_token %}<button class="text-button" type="submit">Выйти из аккаунта</button></form></aside>
+<aside class="sidebar">
+  <button type="button" class="cabinet-toggle" aria-controls="cabinet-links" aria-expanded="false" hidden>Разделы кабинета</button>
+  <div id="cabinet-links">
+    <div class="sidebar-user">
+      <div class="avatar">
+        {{ user.first_name|first|default:user.username|first }}
+      </div>
+      <strong>{{ user.display_name }}</strong>
+    </div>
+    <nav aria-label="Личный кабинет">
+      <a href="{% url 'dashboard' %}">
+      {% include 'includes/icon.html' with name='overview' %}Обзор</a>
+      <a href="{% url 'my_items' %}">
+      {% include 'includes/icon.html' with name='box' %}Мои объявления</a>
+      <a href="{% url 'favorites' %}">
+      {% include 'includes/icon.html' with name='heart' %}Избранное</a>
+      <a href="{% url 'notifications' %}">
+      {% include 'includes/icon.html' with name='bell' %}Уведомления{% if unread_count %}<span class="count">{{ unread_count }}</span>
+      {% endif %}</a>
+      <a href="{% url 'dashboard' %}#help">{% include 'includes/icon.html' with name='heart' %}Помощь с вещами</a>
+      <a href="{% url 'profile' %}">
+      {% include 'includes/icon.html' with name='user' %}Профиль</a>
+      {% if user.is_moderator %}
+      <a href="{% url 'workspace' %}">
+      {% include 'includes/icon.html' with name='folder' %}Модерация</a>
+      <a href="{% url 'audit_log' %}">
+      {% include 'includes/icon.html' with name='history' %}История действий</a>
+      {% endif %}
+    </nav>
+    <form action="{% url 'logout' %}" method="post" class="logout-form">
+      {% csrf_token %}
+      <button class="text-button" type="submit">Выйти из аккаунта</button>
+    </form>
+  </div>
+</aside>

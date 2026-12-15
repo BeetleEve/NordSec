@@ -13,7 +13,7 @@ class LoginThrottleMiddleware:
         reset = request.path == '/account/password/reset/'
         if request.path not in ('/account/login/', '/account/password/reset/') or request.method != 'POST':
             return self.get_response(request)
-        from apps.aid.models import LoginAttempt
+        from apps.listings.models import LoginAttempt
         # Never trust a forwarded address supplied by the client.
         identity = 'password-reset:' + request.META.get('REMOTE_ADDR', '') if reset else request.META.get('REMOTE_ADDR', '') + ':' + request.POST.get('username', '').casefold()
         key = hashlib.sha256(identity.encode()).hexdigest()

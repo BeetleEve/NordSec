@@ -730,10 +730,6 @@ hr {
   transition:transform .3s;
 }
 
-.item-image>img[src*="illustrations"] {
-  object-fit:contain;
-  padding:18px;
-}
 
 .item-card:hover .item-image>img {
   transform:scale(1.035);
@@ -1203,10 +1199,6 @@ hr {
   object-fit:cover;
 }
 
-.detail-photo>img[src*="illustrations"] {
-  object-fit:contain;
-  padding:40px;
-}
 
 .detail-summary {
   padding:12px 0 15px;
@@ -3222,9 +3214,6 @@ pre {
   }
   .item-grid {
     gap:11px;
-  }
-  .item-image>img[src*="illustrations"] {
-    padding:12px;
   }
   .page-heading h1 {
     font-size:28px;

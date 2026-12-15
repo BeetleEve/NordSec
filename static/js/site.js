@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-label', `${show ? 'Скрыть' : 'Показать'} пароль: ${label}`);
     });
   });
+  const cabinet = document.querySelector('.cabinet-toggle');
+  if (cabinet) {
+    cabinet.hidden = false;
+    cabinet.addEventListener('click', () => {
+      const open = cabinet.getAttribute('aria-expanded') === 'true';
+      cabinet.setAttribute('aria-expanded', String(!open));
+    });
+  }
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
   if (toggle && nav) {

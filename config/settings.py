@@ -15,10 +15,10 @@ CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.environ.get('DJANGO_CSRF_TRUSTED_O
 INSTALLED_APPS = [
     'django.contrib.admin', 'django.contrib.auth', 'django.contrib.contenttypes',
     'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.staticfiles',
-    'apps.accounts.apps.AccountsConfig', 'apps.aid.apps.AidConfig',
+    'apps.accounts.apps.AccountsConfig', 'apps.listings.apps.ListingsConfig',
 ]
 MIDDLEWARE = [
-    'apps.aid.middleware.RequestAuditMiddleware',
+    'apps.listings.middleware.RequestAuditMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -35,7 +35,7 @@ TEMPLATES = [{
     'DIRS': [BASE_DIR / 'templates'], 'APP_DIRS': True,
     'OPTIONS': {'context_processors': [
         'django.template.context_processors.request', 'django.contrib.auth.context_processors.auth',
-        'django.contrib.messages.context_processors.messages', 'apps.aid.context_processors.interface',
+        'django.contrib.messages.context_processors.messages', 'apps.listings.context_processors.interface',
     ]},
 }]
 WSGI_APPLICATION = 'config.wsgi.application'
@@ -55,7 +55,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 LANGUAGE_CODE = 'ru-ru'
 TIME_ZONE = 'Asia/Krasnoyarsk'

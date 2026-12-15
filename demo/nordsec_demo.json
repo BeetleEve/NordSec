@@ -178,10 +178,8 @@
       "size": "Размер M",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.705Z",
@@ -207,10 +205,8 @@
       "size": "35 см",
       "district": "talnakh",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
-      "status": "reserved",
+      "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.711Z",
@@ -234,10 +230,8 @@
       "size": "Комплект из 4 шт.",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "recipient",
       "status": "delivered",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.713Z",
@@ -261,10 +255,8 @@
       "size": "45 × 45 × 85 см",
       "district": "kayerkan",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": true,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.714Z",
@@ -290,10 +282,8 @@
       "size": "Набор для 6–8 лет",
       "district": "oganer",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.715Z",
@@ -319,10 +309,8 @@
       "size": "40 × 30 см",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.716Z",
@@ -348,10 +336,8 @@
       "size": "Размер L",
       "district": "talnakh",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.717Z",
@@ -375,10 +361,8 @@
       "size": "Возраст 5+",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.718Z",
@@ -402,10 +386,8 @@
       "size": "Комплект из 3 книг",
       "district": "kayerkan",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.719Z",
@@ -429,10 +411,8 @@
       "size": "40 × 35 × 50 см",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": true,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.720Z",
@@ -456,10 +436,8 @@
       "size": "Возраст 8+",
       "district": "oganer",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.722Z",
@@ -483,10 +461,8 @@
       "size": "Комплект из 3 шт.",
       "district": "talnakh",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "available",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": 1,
       "reviewed_at": "2026-11-17T11:21:40.723Z",
@@ -505,658 +481,19 @@
       "registered_by": 3,
       "title": "Школьный рюкзак",
       "category": 2,
-      "description": "Нужно проверить предложение жертвователя.",
+      "description": "Школьный рюкзак с двумя отделениями.",
       "condition": "good",
       "size": "",
       "district": "central",
       "pickup_address": "Демонстрационный адрес, дом 1",
-      "location": "donor",
       "status": "review",
       "photo": "",
-      "needs_transport": false,
       "review_reason": "",
       "reviewed_by": null,
       "reviewed_at": null,
       "accepted_at": null,
       "contact": 1,
       "placement": "home"
-    }
-  },
-  {
-    "model": "aid.helprequest",
-    "pk": 1,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.725Z",
-      "updated_at": "2026-11-17T11:21:40.725Z",
-      "recipient": 4,
-      "registered_by": 4,
-      "preferred_item": 1,
-      "need": "Нужна вещь: Зимняя куртка. Вымышленное демонстрационное обращение.",
-      "district": "central",
-      "delivery_address": "Демонстрационный адрес, дом 2",
-      "needs_delivery": true,
-      "status": "new",
-      "coordinator": null,
-      "decision_reason": "",
-      "staff_note": "",
-      "contact": 2,
-      "unselected_category": null
-    }
-  },
-  {
-    "model": "aid.helprequest",
-    "pk": 2,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.727Z",
-      "updated_at": "2026-11-17T11:21:40.773Z",
-      "recipient": 4,
-      "registered_by": 4,
-      "preferred_item": 2,
-      "need": "Нужна вещь: Плюшевый медведь. Вымышленное демонстрационное обращение.",
-      "district": "central",
-      "delivery_address": "Демонстрационный адрес, дом 2",
-      "needs_delivery": true,
-      "status": "reserved",
-      "coordinator": 1,
-      "decision_reason": "Можно подобрать вещь.",
-      "staff_note": "",
-      "contact": 2,
-      "unselected_category": null
-    }
-  },
-  {
-    "model": "aid.helprequest",
-    "pk": 3,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.780Z",
-      "updated_at": "2026-11-17T11:21:40.798Z",
-      "recipient": 4,
-      "registered_by": 4,
-      "preferred_item": 3,
-      "need": "Нужна вещь: Набор кружек. Вымышленное демонстрационное обращение.",
-      "district": "central",
-      "delivery_address": "Демонстрационный адрес, дом 2",
-      "needs_delivery": true,
-      "status": "completed",
-      "coordinator": 1,
-      "decision_reason": "",
-      "staff_note": "",
-      "contact": 2,
-      "unselected_category": null
-    }
-  },
-  {
-    "model": "aid.reservation",
-    "pk": 1,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.771Z",
-      "updated_at": "2026-11-17T11:21:40.771Z",
-      "item": 2,
-      "request": 2,
-      "created_by": 1,
-      "status": "active",
-      "expires_at": "2026-11-20T11:21:40.766Z",
-      "meeting_at": "2026-11-18T11:21:40.766Z",
-      "meeting_note": "Время подтверждается координатором.",
-      "cancellation_reason": "",
-      "overdue_notified": false
-    }
-  },
-  {
-    "model": "aid.reservation",
-    "pk": 2,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.786Z",
-      "updated_at": "2026-11-17T11:21:40.796Z",
-      "item": 3,
-      "request": 3,
-      "created_by": 1,
-      "status": "fulfilled",
-      "expires_at": "2026-11-18T11:21:40.783Z",
-      "meeting_at": null,
-      "meeting_note": "",
-      "cancellation_reason": "",
-      "overdue_notified": false
-    }
-  },
-  {
-    "model": "aid.volunteertask",
-    "pk": 1,
-    "fields": {
-      "created_at": "2026-11-17T11:21:40.777Z",
-      "updated_at": "2026-11-17T11:21:40.777Z",
-      "reservation": 1,
-      "volunteer": null,
-      "title": "Передать игрушку получателю",
-      "description": "Забрать мягкую игрушку и передать получателю. Небольшая сумка.",
-      "pickup_address": "Демонстрационный адрес, дом 1",
-      "dropoff_address": "Демонстрационный адрес, дом 2",
-      "scheduled_at": "2026-11-18T11:21:40.776Z",
-      "status": "open",
-      "result_note": ""
-    }
-  },
-  {
-    "model": "aid.transfer",
-    "pk": 1,
-    "fields": {
-      "reservation": 2,
-      "confirmed_by": 1,
-      "transferred_at": "2026-11-17T11:21:40.790Z",
-      "created_at": "2026-11-17T11:21:40.794Z",
-      "confirmation_note": "Вымышленная передача для демонстрации отчёта.",
-      "reversed_at": null,
-      "reversed_by": null,
-      "reversal_reason": ""
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 1,
-    "fields": {
-      "recipient": 4,
-      "title": "Обновление обращения",
-      "message": "№2: Одобрено. Можно подобрать вещь.",
-      "url": "/requests/2/",
-      "created_at": "2026-11-17T11:21:40.764Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 2,
-    "fields": {
-      "recipient": 4,
-      "title": "Вещь зарезервирована для вас",
-      "message": "Плюшевый медведь. Время подтверждается координатором.",
-      "url": "/requests/2/",
-      "created_at": "2026-11-17T11:21:40.775Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 3,
-    "fields": {
-      "recipient": 3,
-      "title": "Согласуется передача вещи",
-      "message": "Плюшевый медведь",
-      "url": "/items/2/",
-      "created_at": "2026-11-17T11:21:40.776Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 4,
-    "fields": {
-      "recipient": 4,
-      "title": "Обновление обращения",
-      "message": "№3: Одобрено. ",
-      "url": "/requests/3/",
-      "created_at": "2026-11-17T11:21:40.783Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 5,
-    "fields": {
-      "recipient": 4,
-      "title": "Вещь зарезервирована для вас",
-      "message": "Набор кружек. ",
-      "url": "/requests/3/",
-      "created_at": "2026-11-17T11:21:40.789Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 6,
-    "fields": {
-      "recipient": 3,
-      "title": "Согласуется передача вещи",
-      "message": "Набор кружек",
-      "url": "/items/3/",
-      "created_at": "2026-11-17T11:21:40.789Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 7,
-    "fields": {
-      "recipient": 4,
-      "title": "Получение помощи подтверждено",
-      "message": "Набор кружек",
-      "url": "/requests/3/",
-      "created_at": "2026-11-17T11:21:40.800Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.notification",
-    "pk": 8,
-    "fields": {
-      "recipient": 3,
-      "title": "Ваша вещь передана",
-      "message": "Набор кружек",
-      "url": "/items/3/",
-      "created_at": "2026-11-17T11:21:40.800Z",
-      "read_at": null
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 1,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 1,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.708Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 2,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 2,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.712Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 3,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 3,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.714Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 4,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 4,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.715Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 5,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 5,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.716Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 6,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 6,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.717Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 7,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 7,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.718Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 8,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 8,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.719Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 9,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 9,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.720Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 10,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 10,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.721Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 11,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 11,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.723Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 12,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 12,
-      "action": "Демонстрационная вещь принята на учёт",
-      "before": {},
-      "after": {
-        "status": "available",
-        "location": "donor"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.724Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 13,
-    "fields": {
-      "actor": 4,
-      "entity": "helprequest",
-      "object_id": 1,
-      "action": "Демонстрационное обращение создано",
-      "before": {},
-      "after": {
-        "status": "new"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.726Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 14,
-    "fields": {
-      "actor": 4,
-      "entity": "helprequest",
-      "object_id": 2,
-      "action": "Демонстрационное обращение создано",
-      "before": {},
-      "after": {
-        "status": "new"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.727Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 15,
-    "fields": {
-      "actor": 1,
-      "entity": "helprequest",
-      "object_id": 2,
-      "action": "Решение по обращению",
-      "before": {
-        "status": "new"
-      },
-      "after": {
-        "status": "approved"
-      },
-      "note": "Можно подобрать вещь.",
-      "created_at": "2026-11-17T11:21:40.730Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 16,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 2,
-      "action": "Создан резерв",
-      "before": {
-        "status": "available"
-      },
-      "after": {
-        "status": "reserved",
-        "location": "donor"
-      },
-      "note": "Обращение №2",
-      "created_at": "2026-11-17T11:21:40.774Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 17,
-    "fields": {
-      "actor": 1,
-      "entity": "helprequest",
-      "object_id": 2,
-      "action": "Создан резерв",
-      "before": {
-        "status": "approved"
-      },
-      "after": {
-        "status": "reserved"
-      },
-      "note": "Вещь №2",
-      "created_at": "2026-11-17T11:21:40.774Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 18,
-    "fields": {
-      "actor": 4,
-      "entity": "helprequest",
-      "object_id": 3,
-      "action": "Демонстрационное обращение создано",
-      "before": {},
-      "after": {
-        "status": "new"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.780Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 19,
-    "fields": {
-      "actor": 1,
-      "entity": "helprequest",
-      "object_id": 3,
-      "action": "Решение по обращению",
-      "before": {
-        "status": "new"
-      },
-      "after": {
-        "status": "approved"
-      },
-      "note": "",
-      "created_at": "2026-11-17T11:21:40.782Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 20,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 3,
-      "action": "Создан резерв",
-      "before": {
-        "status": "available"
-      },
-      "after": {
-        "status": "reserved",
-        "location": "donor"
-      },
-      "note": "Обращение №3",
-      "created_at": "2026-11-17T11:21:40.787Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 21,
-    "fields": {
-      "actor": 1,
-      "entity": "helprequest",
-      "object_id": 3,
-      "action": "Создан резерв",
-      "before": {
-        "status": "approved"
-      },
-      "after": {
-        "status": "reserved"
-      },
-      "note": "Вещь №3",
-      "created_at": "2026-11-17T11:21:40.788Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 22,
-    "fields": {
-      "actor": 1,
-      "entity": "item",
-      "object_id": 3,
-      "action": "Передача подтверждена",
-      "before": {
-        "status": "reserved"
-      },
-      "after": {
-        "status": "delivered",
-        "location": "recipient"
-      },
-      "note": "Вымышленная передача для демонстрации отчёта.",
-      "created_at": "2026-11-17T11:21:40.798Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 23,
-    "fields": {
-      "actor": 1,
-      "entity": "helprequest",
-      "object_id": 3,
-      "action": "Помощь предоставлена",
-      "before": {
-        "status": "reserved"
-      },
-      "after": {
-        "status": "completed"
-      },
-      "note": "Вымышленная передача для демонстрации отчёта.",
-      "created_at": "2026-11-17T11:21:40.798Z"
-    }
-  },
-  {
-    "model": "aid.auditlog",
-    "pk": 24,
-    "fields": {
-      "actor": 1,
-      "entity": "transfer",
-      "object_id": 1,
-      "action": "Создана запись передачи",
-      "before": {},
-      "after": {},
-      "note": "Вымышленная передача для демонстрации отчёта.",
-      "created_at": "2026-11-17T11:21:40.799Z"
     }
   },
   {

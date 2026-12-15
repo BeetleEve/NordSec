@@ -1,0 +1,74 @@
+<section class="panel help-panel" id="help">
+  {% if user.is_moderator %}
+    <h2>Анкеты волонтёров ({{ applications|length }})</h2>
+    {% for person in applications %}
+      <div class="help-row">
+        <div>
+          <strong>{{ person.display_name }} · @{{ person.username }}</strong>
+          <p>{{ person.get_district_display }} · {{ person.get_volunteer_skills_display }}</p>
+        </div>
+        <form method="post" action="{% url 'volunteer_review' person.pk %}" data-submit-once>
+          {% csrf_token %}
+          <input type="hidden" name="revision" value="{{ person.volunteer_applied_at.isoformat }}">
+          <button type="submit" class="button btn" name="action" value="approve">Одобрить</button>
+          <button type="submit" class="button btn button-outline" name="action" value="reject">Отклонить</button>
+        </form>
+      </div>
+    {% empty %}
+      <p>Новых анкет нет.</p>
+    {% endfor %}
+  {% elif user.is_volunteer %}
+    <h2>Помощь с вещами</h2>
+    {% for job in taken_requests %}
+      <div class="help-row">
+        <div>
+          <strong>{{ job.item.title }}</strong>
+          <p>{{ job.get_kind_display }} · {{ job.item.get_district_display }}</p>
+          <a class="text-link" href="tel:{{ job.phone|cut:' ' }}">{{ job.phone }}</a>
+        </div>
+        <form method="post" action="{% url 'change_help' job.pk %}" data-submit-once>
+          {% csrf_token %}
+          <button type="submit" class="button btn" name="action" value="finish">Выполнено</button>
+          <button type="submit" class="button btn button-outline" name="action" value="release">Вернуть в список</button>
+        </form>
+      </div>
+    {% endfor %}
+    <h3>Доступные запросы</h3>
+    {% for job in open_requests %}
+      <div class="help-row">
+        <div>
+          <strong>{{ job.item.title }}</strong>
+          <p>{{ job.get_kind_display }} · {{ job.item.get_district_display }}</p>
+          {% if job.item.is_reserved %}<small>Бронь до {{ job.item.reserved_until|date:'H:i' }}</small>{% endif %}
+        </div>
+        <form method="post" action="{% url 'change_help' job.pk %}" data-submit-once>
+          {% csrf_token %}
+          <button type="submit" class="button btn" name="action" value="take">Взять запрос</button>
+        </form>
+      </div>
+    {% empty %}
+      <p>Свободных запросов пока нет.</p>
+    {% endfor %}
+  {% else %}
+    <h2>Помощь с вещами</h2>
+    {% if user.volunteer_applied_at %}
+      <p>Анкета волонтёра на проверке. Решение появится в уведомлениях.</p>
+    {% else %}
+      <p>Чтобы получать запросы на перевозку вещей, подайте анкету волонтёра.</p>
+      <a class="text-link" href="{% url 'volunteer_apply' %}">Стать волонтёром</a>
+    {% endif %}
+  {% endif %}
+  {% for job in my_requests %}
+    <div class="help-row">
+      <div>
+        <a class="text-link" href="{{ job.item.get_absolute_url }}">{{ job.item.title }}</a>
+        <p>{{ job.get_kind_display }} · {{ job.get_status_display }}</p>
+        {% if job.volunteer %}<strong>Поможет {{ job.volunteer.display_name }}</strong>{% endif %}
+      </div>
+      <form method="post" action="{% url 'change_help' job.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="text-link danger" name="action" value="cancel">Отменить запрос</button>
+      </form>
+    </div>
+  {% endfor %}
+</section>
