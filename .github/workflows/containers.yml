@@ -1,0 +1,54 @@
+name: NordSec containers
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'compose.yaml'
+      - 'config/stand*.py'
+      - 'deploy.py'
+      - 'deploy/**'
+      - '.github/workflows/containers.yml'
+permissions:
+  contents: read
+jobs:
+  local-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compose and persistent photo volume
+        run: |
+          python3 deploy.py up
+          dc() { docker compose -p nordsec-justify --env-file .runtime/justify/compose.env "$@"; }
+          dc exec -T web test -s /app/.runtime/logs/requests.jsonl
+          dc exec -T web python manage.py migrate --check
+          dc exec -T web sh -c 'echo volume-ok > /app/media/probe.txt'
+          dc exec -T worker python manage.py expire_reservations
+          python3 deploy.py down
+          python3 deploy.py up
+          dc exec -T web grep -q volume-ok /app/media/probe.txt
+          python3 deploy.py down
+      - name: Install kind
+        run: |
+          url=https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64
+          curl -fsSL "$url" -o kind-linux-amd64
+          echo "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889  kind-linux-amd64" | sha256sum -c -
+          sudo install -m 0755 kind-linux-amd64 /usr/local/bin/kind
+      - name: Kubernetes, migration, CronJob and media
+        run: |
+          python3 deploy.py k8s
+          export KUBECONFIG="$PWD/.runtime/justify/kind.yaml"
+          kubectl -n nordsec exec deployment/web -c web -- python manage.py migrate --check
+          kubectl -n nordsec exec deployment/web -c web -- sh -c 'echo volume-ok > /app/media/probe.txt'
+          kubectl -n nordsec rollout restart deployment/web
+          kubectl -n nordsec rollout status deployment/web --timeout=180s
+          kubectl -n nordsec exec deployment/web -c web -- grep -q volume-ok /app/media/probe.txt
+          kubectl -n nordsec create job --from=cronjob/expire-reservations verify-expiry
+          kubectl -n nordsec wait --for=condition=complete job/verify-expiry --timeout=120s
+          python3 deploy.py open &
+          python3 deploy.py kcheck
+          python3 deploy.py status

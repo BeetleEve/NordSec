@@ -1,0 +1,8 @@
+# Reproducible dependency set for the Python 3.12 Linux image.
+asgiref==3.13.0
+psycopg==3.3.10
+psycopg-binary==3.3.10
+Pillow==12.3.0
+waitress==3.0.2
+sqlparse==0.6.1
+typing-extensions==4.16.0

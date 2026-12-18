@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: expire-reservations, namespace: nordsec}
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  startingDeadlineSeconds: 45
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 120
+      template:
+        metadata:
+          labels: {app: expiry}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            runAsNonRoot: true
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: expiry
+              image: nordsec-justify:local
+              imagePullPolicy: Never
+              command: ["python", "manage.py", "expire_reservations"]
+              envFrom:
+                - configMapRef: {name: nordsec-config}
+                - secretRef: {name: nordsec-secrets}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 50m, memory: 96Mi}
+                limits: {cpu: 500m, memory: 384Mi}
+              volumeMounts:
+                - {name: tmp, mountPath: /tmp}
+                - {name: runtime, mountPath: /app/.runtime}
+          volumes:
+            - name: runtime
+              emptyDir: {sizeLimit: 32Mi}
+            - name: tmp
+              emptyDir: {sizeLimit: 32Mi}

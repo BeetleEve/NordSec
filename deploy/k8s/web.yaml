@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: nordsec}
+spec:
+  type: ClusterIP
+  selector: {app: web}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: nordsec}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: migrate
+          image: nordsec-justify:local
+          imagePullPolicy: Never
+          command: ["python", "manage.py", "migrate", "--noinput"]
+          envFrom: &env
+            - configMapRef: {name: nordsec-config}
+            - secretRef: {name: nordsec-secrets}
+          securityContext: &locked
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources: &resources
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: runtime, mountPath: /app/.runtime}
+            - {name: archives, mountPath: /app/backups}
+      containers:
+        - name: web
+          image: nordsec-justify:local
+          imagePullPolicy: Never
+          envFrom: *env
+          securityContext: *locked
+          resources: *resources
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet:
+              path: /health/ready/
+              port: http
+              httpHeaders: [{name: Host, value: localhost}]
+            periodSeconds: 5
+            timeoutSeconds: 4
+          livenessProbe:
+            httpGet:
+              path: /health/live/
+              port: http
+              httpHeaders: [{name: Host, value: localhost}]
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 4
+          volumeMounts:
+            - {name: media, mountPath: /app/media}
+            - {name: tmp, mountPath: /tmp}
+            - {name: runtime, mountPath: /app/.runtime}
+      volumes:
+        - name: runtime
+          persistentVolumeClaim: {claimName: runtime}
+        - name: archives
+          persistentVolumeClaim: {claimName: archives}
+        - name: media
+          persistentVolumeClaim: {claimName: photos}
+        - name: tmp
+          emptyDir: {sizeLimit: 128Mi}

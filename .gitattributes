@@ -7,3 +7,8 @@
 *.svg text eol=lf
 # PostgreSQL COPY uses trailing tabs to encode empty fields.
 demo/*.sql text eol=lf -whitespace
+
+# Container deployment
+deploy/k8s/base/*.sql text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf

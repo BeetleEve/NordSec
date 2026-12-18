@@ -1,0 +1,62 @@
+name: nordsec-justify
+x-app: &app
+  image: nordsec-justify:local
+  pull_policy: never
+  environment:
+    DB_HOST: postgres
+    DB_NAME: nordsec
+    DB_USER: nordsec
+    DB_PASSWORD: ${APP_DB_PASSWORD:?Run python deploy.py up}
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run python deploy.py up}
+    DJANGO_DEBUG: "0"
+    NORDSEC_DEMO: "0"
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp, "/app/.runtime:uid=10001,gid=10001,mode=0700"]
+services:
+  postgres:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python deploy.py up}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Run python deploy.py up}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/k8s/base/01-nordsec.sql:/docker-entrypoint-initdb.d/01-nordsec.sql:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nordsec", "-d", "nordsec"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    volumes: ["archives:/app/backups"]
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  web:
+    <<: *app
+    build: .
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    tmpfs: [/tmp]
+    volumes: ["photos:/app/media", "runtime:/app/.runtime"]
+    ports: ["127.0.0.1:8000:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health/ready/', timeout=4).read()"]
+      interval: 6s
+      timeout: 5s
+      retries: 20
+  worker:
+    <<: *app
+    restart: unless-stopped
+    command: ["python", "manage.py", "expire_reservations", "--loop"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+volumes:
+  pgdata:
+  photos:
+  runtime:
+  archives:

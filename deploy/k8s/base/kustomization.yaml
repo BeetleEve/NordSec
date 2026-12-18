@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: nordsec
+resources:
+  - data.yaml
+  - postgres.yaml
+configMapGenerator:
+  - name: db-init
+    files: [01-nordsec.sql]
+  - name: nordsec-config
+    options:
+      disableNameSuffixHash: true
+    literals:
+      - DB_HOST=postgres
+      - DB_USER=nordsec
+      - DB_NAME=nordsec
+      - DJANGO_DEBUG=0
+      - NORDSEC_DEMO=0

@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!manage.py
+!apps/
+!apps/**
+!config/
+!config/**
+!templates/
+!templates/**
+!static/
+!static/**
+!deploy/
+!deploy/constraints.txt
+**/__pycache__/
+**/*.pyc
+**/.env*
